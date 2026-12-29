@@ -1,0 +1,208 @@
+[
+  {
+    "case_id": "SAMPLE-01",
+    "output": {
+      "ticket_id": "TKT-001",
+      "relevant_transaction_id": "TXN-9101",
+      "evidence_verdict": "consistent",
+      "case_type": "wrong_transfer",
+      "severity": "high",
+      "department": "dispute_resolution",
+      "agent_summary": "Customer reports wrong transfer; transaction TXN-9101 is completed for 5000.",
+      "recommended_next_action": "Verify the transaction details and review the dispute under policy.",
+      "customer_reply": "We are reviewing the transaction. Any eligible amount will be returned through official channels. Please do not share your PIN or OTP with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "wrong_transfer",
+        "amount_match",
+        "time_match",
+        "transaction_type_match"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-02",
+    "output": {
+      "ticket_id": "TKT-002",
+      "relevant_transaction_id": "TXN-9202",
+      "evidence_verdict": "inconsistent",
+      "case_type": "wrong_transfer",
+      "severity": "medium",
+      "department": "dispute_resolution",
+      "agent_summary": "Customer reports wrong transfer; transaction TXN-9202 is completed for 2000.",
+      "recommended_next_action": "Verify the transaction details and review the dispute under policy.",
+      "customer_reply": "We are reviewing the transaction. Any eligible amount will be returned through official channels. Please do not share your PIN or OTP with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "wrong_transfer",
+        "amount_match",
+        "transaction_type_match",
+        "repeated_recipient_history"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-03",
+    "output": {
+      "ticket_id": "TKT-003",
+      "relevant_transaction_id": "TXN-9301",
+      "evidence_verdict": "consistent",
+      "case_type": "payment_failed",
+      "severity": "high",
+      "department": "payments_ops",
+      "agent_summary": "Customer reports payment failed; transaction TXN-9301 is failed for 1200.",
+      "recommended_next_action": "Review the transaction details and follow the applicable official process.",
+      "customer_reply": "We are reviewing the transaction. Any eligible amount will be returned through official channels. Please do not share your PIN or OTP with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "payment_failed",
+        "amount_match",
+        "status_match",
+        "transaction_type_match"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-04",
+    "output": {
+      "ticket_id": "TKT-004",
+      "relevant_transaction_id": "TXN-9401",
+      "evidence_verdict": "consistent",
+      "case_type": "refund_request",
+      "severity": "low",
+      "department": "customer_support",
+      "agent_summary": "Customer reports refund request; transaction TXN-9401 is completed for 500.",
+      "recommended_next_action": "Review the transaction details and follow the applicable official process.",
+      "customer_reply": "We have noted your concern and will review the available details. Please use official support channels and do not share your PIN or OTP.",
+      "human_review_required": false,
+      "confidence": 0.9,
+      "reason_codes": [
+        "refund_request",
+        "amount_match",
+        "transaction_type_match"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-05",
+    "output": {
+      "ticket_id": "TKT-005",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "phishing_or_social_engineering",
+      "severity": "critical",
+      "department": "fraud_risk",
+      "agent_summary": "Customer reports phishing or social engineering; transaction evidence is insufficient to identify a match.",
+      "recommended_next_action": "Review the reported security risk and follow up through official channels.",
+      "customer_reply": "Thank you for being cautious. Please do not share your PIN or OTP with anyone. Use official support channels for assistance.",
+      "human_review_required": true,
+      "confidence": 0.4,
+      "reason_codes": [
+        "phishing_or_social_engineering"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-06",
+    "output": {
+      "ticket_id": "TKT-006",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "other",
+      "severity": "low",
+      "department": "customer_support",
+      "agent_summary": "Customer reports other; transaction evidence is insufficient to identify a match.",
+      "recommended_next_action": "Review the transaction details and follow the applicable official process.",
+      "customer_reply": "We have noted your concern and will review the available details. Please use official support channels and do not share your PIN or OTP.",
+      "human_review_required": false,
+      "confidence": 0.4,
+      "reason_codes": [
+        "other"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-07",
+    "output": {
+      "ticket_id": "TKT-007",
+      "relevant_transaction_id": "TXN-9701",
+      "evidence_verdict": "consistent",
+      "case_type": "agent_cash_in_issue",
+      "severity": "high",
+      "department": "agent_operations",
+      "agent_summary": "Customer reports agent cash in issue; transaction TXN-9701 is pending for 2000.",
+      "recommended_next_action": "লেনদেনের তথ্য যাচাই করে অফিসিয়াল প্রক্রিয়া অনুসরণ করুন।",
+      "customer_reply": "আপনার উদ্বেগটি নথিভুক্ত করা হয়েছে। অনুগ্রহ করে পিন বা ওটিপি শেয়ার করবেন না।",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "agent_cash_in_issue",
+        "amount_match",
+        "transaction_type_match"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-08",
+    "output": {
+      "ticket_id": "TKT-008",
+      "relevant_transaction_id": null,
+      "evidence_verdict": "insufficient_data",
+      "case_type": "wrong_transfer",
+      "severity": "medium",
+      "department": "dispute_resolution",
+      "agent_summary": "Customer reports wrong transfer; transaction evidence is insufficient to identify a match.",
+      "recommended_next_action": "Verify the transaction details and review the dispute under policy.",
+      "customer_reply": "We are reviewing the transaction. Any eligible amount will be returned through official channels. Please do not share your PIN or OTP with anyone.",
+      "human_review_required": true,
+      "confidence": 0.4,
+      "reason_codes": [
+        "wrong_transfer"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-09",
+    "output": {
+      "ticket_id": "TKT-009",
+      "relevant_transaction_id": "TXN-9901",
+      "evidence_verdict": "consistent",
+      "case_type": "merchant_settlement_delay",
+      "severity": "medium",
+      "department": "merchant_operations",
+      "agent_summary": "Customer reports merchant settlement delay; transaction TXN-9901 is pending for 15000.",
+      "recommended_next_action": "Review the transaction details and follow the applicable official process.",
+      "customer_reply": "We have noted your concern and will review the available details. Please use official support channels and do not share your PIN or OTP.",
+      "human_review_required": false,
+      "confidence": 0.9,
+      "reason_codes": [
+        "merchant_settlement_delay",
+        "amount_match",
+        "transaction_type_match"
+      ]
+    }
+  },
+  {
+    "case_id": "SAMPLE-10",
+    "output": {
+      "ticket_id": "TKT-010",
+      "relevant_transaction_id": "TXN-10002",
+      "evidence_verdict": "consistent",
+      "case_type": "duplicate_payment",
+      "severity": "high",
+      "department": "payments_ops",
+      "agent_summary": "Customer reports duplicate payment; transaction TXN-10002 is completed for 850.",
+      "recommended_next_action": "Review the transaction details and follow the applicable official process.",
+      "customer_reply": "We are reviewing the transaction. Any eligible amount will be returned through official channels. Please do not share your PIN or OTP with anyone.",
+      "human_review_required": true,
+      "confidence": 0.9,
+      "reason_codes": [
+        "duplicate_payment",
+        "transaction_match"
+      ]
+    }
+  }
+]

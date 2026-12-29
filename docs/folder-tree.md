@@ -1,0 +1,68 @@
+# Folder Tree & Component Layout — QueueStorm Investigator
+
+```
+d:/nether/
+├── .env.example                     # Environment template (API keys, active model, timeouts)
+├── .gitignore                       # Git ignore rules (virtualenv, .env, __pycache__, logs)
+├── Dockerfile                       # Production container definition (Python 3.11-slim)
+├── README.md                        # Quickstart, architecture overview, and MODELS section
+├── RUNBOOK.md                       # Operational recovery, monitoring, and debugging guide
+├── pyproject.toml                   # Project metadata and tool configurations
+├── requirements.txt                 # Pinned dependencies (FastAPI, Uvicorn, Pydantic, etc.)
+│
+├── docs/
+│   ├── cline-init.md                # Hackathon prompt & operational constraints
+│   ├── SUST_Preli_Sample_Cases.json # Official 10 sample cases pack with rationale
+│   ├── architecture.md              # System pipeline, timeout budget, security & sanitizer specs
+│   ├── folder-tree.md               # Repository structure and file responsibilities (this file)
+│   └── tasks.md                     # Prioritized 4.5-hour implementation roadmap
+│
+├── app/
+│   ├── __init__.py                  # Package root
+│   ├── main.py                      # FastAPI app entry point, routes, middleware, error handlers
+│   ├── config.py                    # Environment settings loaded via Pydantic BaseSettings
+│   ├── schemas.py                   # Strict Pydantic models & enums for request/response contracts
+│   │
+│   └── services/
+│       ├── __init__.py              # Services package
+│       ├── preprocessor.py          # Evidence reasoning engine (amounts, dates, ambiguity, patterns)
+│       ├── llm_service.py           # LLM client with strict timeout (8s) and prompt injection defense
+│       ├── fallback.py              # Pure deterministic rule engine mirroring all 10 sample classes
+│       ├── sanitizer.py             # Mandatory post-processing regex guardrail & escalation enforcer
+│       └── pipeline.py              # Orchestrator binding preprocessor -> LLM/fallback -> sanitizer
+│
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py                  # Pytest fixtures and mock setup
+│   ├── test_health.py               # Verification for GET /health endpoint (<60s boot)
+│   ├── test_schemas.py              # Boundary validation for 400, 422, and exact enum enforcement
+│   ├── test_preprocessor.py         # Unit tests for evidence matching, ambiguity, and contradictions
+│   ├── test_sanitizer.py            # Unit tests for credential scrubbing and refund neutralization
+│   └── test_sample_cases.py         # Regression tests running all 10 cases from SUST_Preli_Sample_Cases.json
+│
+└── outputs/
+    └── sample_outputs.json          # Verification output artifact generated against sample cases
+```
+
+---
+
+## File Responsibilities Breakdown
+
+### Core Application
+- **`app/main.py`**: Instantiates FastAPI app, configures custom exception handlers (`RequestValidationError` -> 400/422, unhandled exceptions -> 500 without leaking stack traces), exposes `GET /health` and `POST /analyze-ticket`.
+- **`app/config.py`**: Manages environment variables (`LLM_API_KEY`, `LLM_MODEL_ID`, `LLM_TIMEOUT_SECONDS`, `ENVIRONMENT`) with safe defaults.
+- **`app/schemas.py`**: Defines strict Pydantic v2 schemas:
+  - Enums: `EvidenceVerdict`, `CaseType`, `Severity`, `Department`, `Channel`, `UserType`, `TransactionStatus`, `TransactionType`, `Language`.
+  - Request: `AnalyzeTicketRequest`, `Transaction`.
+  - Response: `AnalyzeTicketResponse`.
+
+### Intelligence & Guardrails (`app/services/`)
+- **`preprocessor.py`**: Evaluates `complaint` text against `transaction_history`. Performs Bengali/English numeral parsing, transaction proximity matching, duplicate detection, and ambiguous candidate suppression.
+- **`llm_service.py`**: Asynchronously calls LLM provider (e.g. Groq/OpenAI/Gemini) using strict JSON Schema output. Implements an 8.0-second timeout ceiling and isolates untrusted user text inside `<untrusted_complaint>`.
+- **`fallback.py`**: Deterministic fallback engine that generates valid, high-accuracy responses purely through heuristics and keyword/pattern matrices if the LLM fails or times out.
+- **`sanitizer.py`**: Post-generation regex and rule processor. Strips requests for PIN/OTP/Password/Card number, rewrites unauthorized refund promises into conditional official phrases, and sets `human_review_required = True` on high-risk tickets.
+- **`pipeline.py`**: Coordinates the entire ticket investigation lifecycle: `validate -> preprocess -> LLM (or fallback on error/timeout) -> sanitize -> serialize`.
+
+### Testing & Deliverables
+- **`tests/test_sample_cases.py`**: Validates system behavior directly against the reference cases in `docs/SUST_Preli_Sample_Cases.json`.
+- **`outputs/sample_outputs.json`**: Official deliverable containing the actual responses generated by the service for the 10 sample cases.
